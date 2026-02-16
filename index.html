@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyxTara Technologies | Intelligent Solutions &amp; Infinite Possibilities</title>
+    <meta name="description"
+        content="NyxTara Technologies — Pioneering AI-first solutions. Custom AI/ML, Cybersecurity, Cloud, and full-stack development for the future.">
+
+    <!-- Preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Splitting.js CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting-cells.css">
+
+    <!-- App CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+
+<body class="dark-theme">
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress-bar"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-circle"></div>
+
+    <!-- Noise Overlay -->
+    <div class="noise-overlay"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <svg viewBox="0 0 100 100" class="preloader-svg">
+                    <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="none" stroke="url(#preload-grad)"
+                        stroke-width="2" class="preloader-hex" />
+                    <polygon points="50,25 71.5,37.5 71.5,62.5 50,75 28.5,62.5 28.5,37.5" fill="url(#preload-grad)"
+                        class="preloader-hex-inner" />
+                    <defs>
+                        <linearGradient id="preload-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#7c3aed" />
+                            <stop offset="100%" stop-color="#06b6d4" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="preloader-text">NYXTARA</div>
+            <div class="preloader-counter">0%</div>
+        </div>
+        <div class="preloader-overlay-top"></div>
+        <div class="preloader-overlay-bottom"></div>
+    </div>
+
+    <!-- ============ NAVBAR ============ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                    <polygon points="20,2 36.6,11 36.6,29 20,38 3.4,29 3.4,11" fill="url(#nav-lg)" fill-opacity="0.15"
+                        stroke="url(#nav-lg)" stroke-width="1.5" />
+                    <polygon points="20,10 28.7,15 28.7,25 20,30 11.3,25 11.3,15" fill="url(#nav-lg)" />
+                    <defs>
+                        <linearGradient id="nav-lg" x1="0" y1="0" x2="40" y2="40">
+                            <stop stop-color="#7C3AED" />
+                            <stop offset="1" stop-color="#06B6D4" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>NyxTara</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home" class="nav-link active" data-magnetic>Home</a>
+                <a href="#about" class="nav-link" data-magnetic>About</a>
+                <a href="#services" class="nav-link" data-magnetic>Services</a>
+                <a href="#solutions" class="nav-link" data-magnetic>Solutions</a>
+                <a href="#tech" class="nav-link" data-magnetic>Tech</a>
+                <a href="#work" class="nav-link" data-magnetic>Work</a>
+                <a href="#contact" class="nav-link" data-magnetic>Contact</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn btn-primary btn-sm btn-glow" data-magnetic>
+                    <span>Get Started</span>
+                    <div class="btn-shimmer"></div>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+            <a href="#home" class="mobile-link">Home</a>
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#services" class="mobile-link">Services</a>
+            <a href="#solutions" class="mobile-link">Solutions</a>
+            <a href="#tech" class="mobile-link">Tech</a>
+            <a href="#work" class="mobile-link">Work</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+        </div>
+    </div>
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main>
+
+        <!-- HERO -->
+        <section id="home" class="hero-section">
+            <div id="particles-js" class="hero-particles"></div>
+            <div class="hero-gradient-orb orb-1"></div>
+            <div class="hero-gradient-orb orb-2"></div>
+            <div class="hero-grid-bg"></div>
+
+            <!-- Floating Elements -->
+            <div class="floating-elements">
+                <div class="float-el el-bracket-l" aria-hidden="true">{</div>
+                <div class="float-el el-bracket-r" aria-hidden="true">}</div>
+                <div class="float-el el-tag" aria-hidden="true">&lt;/&gt;</div>
+                <div class="float-el el-chip" aria-hidden="true"><i class="fa-solid fa-microchip"></i></div>
+                <div class="float-el el-node" aria-hidden="true"><i class="fa-solid fa-circle-nodes"></i></div>
+            </div>
+
+            <div class="hero-content container">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>Pioneering AI-First Solutions</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="hero-line" data-splitting>We Build The Future</span>
+                    <span class="hero-line gradient-text-animated" data-splitting>With Artificial Intelligence</span>
+                </h1>
+                <p class="hero-subtitle">NyxTara Technologies empowers businesses with cutting-edge AI, seamless cloud
+                    infrastructure, and intelligent software solutions that redefine what's possible.</p>
+                <div class="hero-cta">
+                    <button class="btn btn-primary btn-lg btn-glow" data-magnetic>
+                        <span>Explore Solutions</span>
+                        <div class="btn-shimmer"></div>
+                    </button>
+                    <button class="btn btn-outline btn-lg" data-magnetic>
+                        <i class="fa-solid fa-play"></i>
+                        <span>Watch Demo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Client Logos -->
+            <div class="client-logos">
+                <div class="logos-track">
+                    <div class="logo-item"><i class="fa-brands fa-google"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-aws"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-microsoft"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-stripe"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-react"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-docker"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-python"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-node-js"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-figma"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-slack"></i></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label"><span class="label-line"></span>ABOUT US</span>
+                </div>
+                <div class="about-grid">
+                    <div class="about-content">
+                        <h2 class="section-title reveal-text">Transforming Ideas Into <span
+                                class="gradient-text-animated">Intelligent Reality</span></h2>
+                        <p class="about-text reveal-up">At NyxTara, we believe that the future belongs to those who
+                            innovate. We don't just write code — we architect ecosystems where artificial intelligence
+                            meets human creativity.</p>
+                        <p class="about-text reveal-up">From predictive analytics to autonomous agents, our mission is
+                            to democratize advanced technology for businesses ready to scale beyond limits.</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card glass-card">
+                            <span class="stat-number" data-count="150">0</span><span class="stat-suffix">+</span>
+                            <span class="stat-label">Projects Delivered</span>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <span class="stat-number" data-count="50">0</span><span class="stat-suffix">+</span>
+                            <span class="stat-label">AI Models Deployed</span>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <span class="stat-number" data-count="99">0</span><span class="stat-suffix">%</span>
+                            <span class="stat-label">Uptime Guarantee</span>
+                        </div>
+                        <div class="stat-card glass-card">
+                            <span class="stat-text-val">24/7</span>
+                            <span class="stat-label">Global Support</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gradient-divider"></div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="section services-section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-label"><span class="label-line"></span>WHAT WE DO</span>
+                    <h2 class="section-title reveal-text">Services That Drive <span
+                            class="gradient-text-animated">Innovation</span></h2>
+                </div>
+                <div class="bento-grid">
+                    <div class="bento-card bento-large spotlight-card" data-tilt>
+                        <div class="card-spotlight"></div>
+                        <div class="card-border-glow"></div>
+                        <div class="card-content">
+                            <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                            <h3>AI & Machine Learning</h3>
+                            <p>Custom neural networks, NLP engines, computer vision, and predictive analytics tailored
+                                to your business data.</p>
+                            <div class="card-visual neural-net-visual">
+                                <canvas id="neuralCanvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bento-card spotlight-card" data-tilt>
+                        <div class="card-spotlight"></div>
+                        <div class="card-border-glow"></div>
+                        <div class="card-content">
+                            <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                            <h3>Cybersecurity</h3>
+                            <p>Zero-trust architecture and real-time threat detection powered by AI.</p>
+                        </div>
+                    </div>
+                    <div class="bento-card spotlight-card" data-tilt>
+                        <div class="card-spotlight"></div>
+                        <div class="card-border-glow"></div>
+                        <div class="card-content">
+                            <div class="card-icon"><i class="fa-solid fa-cloud"></i></div>
+                            <h3>Cloud Computing</h3>
+                            <p>Scalable, resilient infrastructure on AWS, Azure, and GCP.</p>
+                        </div>
+                    </div>
+                    <div class="bento-card spotlight-card" data-tilt>
+                        <div class="card-spotlight"></div>
+                        <div class="card-border-glow"></div>
+                        <div class="card-content">
+                            <div class="card-icon"><i class="fa-solid fa-code"></i></div>
+                            <h3>Web Development</h3>
+                            <p>High-performance, reactive web applications with modern stacks.</p>
+                        </div>
+                    </div>
+                    <div class="bento-card spotlight-card" data-tilt>
+                        <div class="card-spotlight"></div>
+                        <div class="card-border-glow"></div>
+                        <div class="card-content">
+                            <div class="card-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                            <h3>App Development</h3>
+                            <p>Native and cross-platform mobile experiences.</p>
+                        </div>
+                    </div>
+                    <div class="bento-card spotlight-card" data-tilt>
+                        <div class="card-spotlight"></div>
+                        <div class="card-border-glow"></div>
+                        <div class="card-content">
+                            <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+                            <h3>AI Agents</h3>
+                            <p>Autonomous LLM-powered bots for workflow automation.</p>
+                        </div>
+                    </div>
+                    <div class="bento-row">
+                        <div class="bento-card bento-small spotlight-card">
+                            <div class="card-spotlight"></div>
+                            <h4>Data Analytics</h4>
+                        </div>
+                        <div class="bento-card bento-small spotlight-card">
+                            <div class="card-spotlight"></div>
+                            <h4>DevOps & CI/CD</h4>
+                        </div>
+                        <div class="bento-card bento-small spotlight-card">
+                            <div class="card-spotlight"></div>
+                            <h4>IT Consulting</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUTIONS (Horizontal Scroll) -->
+        <section id="solutions" class="section solutions-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label"><span class="label-line"></span>SOLUTIONS</span>
+                    <h2 class="section-title reveal-text">Tailored Solutions for <br>Every Challenge</h2>
+                </div>
+            </div>
+            <div class="solutions-scroll-wrap">
+                <div class="solutions-track">
+                    <div class="solution-card">
+                        <div class="solution-visual sv-1"></div>
+                        <div class="solution-content">
+                            <span class="solution-num">01</span>
+                            <h3>AI-Powered Analytics Platform</h3>
+                            <p>Turn raw data into actionable insights with our proprietary analytics engine, powered by
+                                machine learning.</p>
+                            <a href="#" class="arrow-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-visual sv-2"></div>
+                        <div class="solution-content">
+                            <span class="solution-num">02</span>
+                            <h3>Intelligent Security Ops</h3>
+                            <p>Automated threat hunting and incident response for enterprise-grade security operations.
+                            </p>
+                            <a href="#" class="arrow-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-visual sv-3"></div>
+                        <div class="solution-content">
+                            <span class="solution-num">03</span>
+                            <h3>Cloud-Native Suite</h3>
+                            <p>Microservices architecture designed for infinite scalability and zero-downtime
+                                deployments.</p>
+                            <a href="#" class="arrow-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-visual sv-4"></div>
+                        <div class="solution-content">
+                            <span class="solution-num">04</span>
+                            <h3>Enterprise AI Assistants</h3>
+                            <p>Custom LLM-powered, context-aware assistants for internal knowledge bases and workflows.
+                            </p>
+                            <a href="#" class="arrow-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECH STACK -->
+        <section id="tech" class="section tech-section">
+            <div class="container center">
+                <span class="section-label"><span class="label-line"></span>THE STACK</span>
+                <h2 class="section-title reveal-text">Technologies We <span class="gradient-text-animated">Master</span>
+                </h2>
+                <div class="orbit-container">
+                    <div class="orbit-center">
+                        <svg width="50" height="50" viewBox="0 0 40 40">
+                            <polygon points="20,2 36.6,11 36.6,29 20,38 3.4,29 3.4,11" fill="url(#orb-g)" />
+                            <defs>
+                                <linearGradient id="orb-g" x1="0" y1="0" x2="40" y2="40">
+                                    <stop stop-color="#7C3AED" />
+                                    <stop offset="1" stop-color="#06B6D4" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="orbit-ring ring-1">
+                        <div class="tech-node"><i class="fa-brands fa-react"></i><span>React</span></div>
+                        <div class="tech-node"><i class="fa-brands fa-vuejs"></i><span>Vue</span></div>
+                        <div class="tech-node"><i class="fa-brands fa-angular"></i><span>Angular</span></div>
+                    </div>
+                    <div class="orbit-ring ring-2">
+                        <div class="tech-node"><i class="fa-brands fa-node-js"></i><span>Node</span></div>
+                        <div class="tech-node"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                        <div class="tech-node"><i class="fa-brands fa-golang"></i><span>Go</span></div>
+                        <div class="tech-node"><i class="fa-brands fa-rust"></i><span>Rust</span></div>
+                    </div>
+                    <div class="orbit-ring ring-3">
+                        <div class="tech-node"><i class="fa-brands fa-aws"></i><span>AWS</span></div>
+                        <div class="tech-node"><i class="fa-brands fa-docker"></i><span>Docker</span></div>
+                        <div class="tech-node"><i class="fa-solid fa-database"></i><span>DB</span></div>
+                        <div class="tech-node"><i class="fa-solid fa-server"></i><span>K8s</span></div>
+                        <div class="tech-node"><i class="fa-solid fa-lock"></i><span>Security</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES / WHY US -->
+        <section id="features" class="section features-section">
+            <div class="container">
+                <div class="features-layout">
+                    <div class="features-left">
+                        <span class="section-label"><span class="label-line"></span>WHY NYXTARA</span>
+                        <h2 class="section-title reveal-text">What Sets Us <span
+                                class="gradient-text-animated">Apart</span></h2>
+                        <p class="section-desc reveal-up">We don't just follow trends — we define them. Our approach
+                            combines deep technical expertise with strategic foresight.</p>
+                        <button class="btn btn-outline" data-magnetic>Our Philosophy</button>
+                        <div class="features-progress-line">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                    <div class="features-right">
+                        <div class="feature-item glass-card">
+                            <span class="feature-num">01</span>
+                            <h3>AI-First Approach</h3>
+                            <p>AI isn't an add-on — it's our foundation. Every solution is built to leverage data
+                                intelligently from day one.</p>
+                        </div>
+                        <div class="feature-item glass-card">
+                            <span class="feature-num">02</span>
+                            <h3>End-to-End Solutions</h3>
+                            <p>From concept to deployment and beyond — we handle the full lifecycle of your product.</p>
+                        </div>
+                        <div class="feature-item glass-card">
+                            <span class="feature-num">03</span>
+                            <h3>Security by Design</h3>
+                            <p>Zero-trust architecture baked in from the very first line of code.</p>
+                        </div>
+                        <div class="feature-item glass-card">
+                            <span class="feature-num">04</span>
+                            <h3>Scalable Infrastructure</h3>
+                            <p>Cloud-native systems designed to grow infinitely with your user base.</p>
+                        </div>
+                        <div class="feature-item glass-card">
+                            <span class="feature-num">05</span>
+                            <h3>Rapid Deployment</h3>
+                            <p>Go from idea to production in weeks, not months.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CASE STUDIES -->
+        <section id="work" class="section work-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label"><span class="label-line"></span>OUR WORK</span>
+                    <h2 class="section-title reveal-text">Projects That Speak <span
+                            class="gradient-text-animated">Results</span></h2>
+                </div>
+                <div class="projects-list">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-img-inner"
+                                style="background: linear-gradient(135deg, #1a1a3e 0%, #2d1654 50%, #0f172a 100%)">
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>AI-Powered Healthcare Diagnostics</h3>
+                            <p>Accelerating patient diagnosis with 99.8% accuracy using deep learning computer vision
+                                models trained on millions of medical images.</p>
+                            <div class="project-tags"><span>Python</span><span>TensorFlow</span><span>Computer
+                                    Vision</span></div>
+                            <a href="#" class="arrow-link">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-card reverse">
+                        <div class="project-image">
+                            <div class="project-img-inner"
+                                style="background: linear-gradient(135deg, #0f172a 0%, #164e3e 50%, #1a1a2e 100%)">
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Real-time Threat Detection</h3>
+                            <p>Securing enterprise networks with predictive AI and automated response protocols,
+                                reducing MTTR by 94%.</p>
+                            <div class="project-tags">
+                                <span>Cybersecurity</span><span>Node.js</span><span>Socket.io</span></div>
+                            <a href="#" class="arrow-link">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-img-inner"
+                                style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0c0a1f 100%)">
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Cloud Migration — Fortune 500</h3>
+                            <p>Migrated legacy monolith to cloud-native microservices, achieving 40% cost reduction and
+                                99.99% uptime.</p>
+                            <div class="project-tags"><span>AWS</span><span>Kubernetes</span><span>Terraform</span>
+                            </div>
+                            <a href="#" class="arrow-link">View Case Study <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESS -->
+        <section id="process" class="section process-section">
+            <div class="container center">
+                <span class="section-label"><span class="label-line"></span>OUR PROCESS</span>
+                <h2 class="section-title reveal-text">From Vision to <span class="gradient-text-animated">Reality</span>
+                </h2>
+            </div>
+            <div class="container">
+                <div class="timeline">
+                    <div class="timeline-line">
+                        <div class="timeline-line-fill"></div>
+                    </div>
+                    <div class="timeline-step" data-step="1">
+                        <div class="step-node"><span>01</span></div>
+                        <div class="step-body">
+                            <h3>Discovery & Research</h3>
+                            <p>Deep dive into your data, goals, and market to identify high-impact AI opportunities.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step" data-step="2">
+                        <div class="step-node"><span>02</span></div>
+                        <div class="step-body">
+                            <h3>Strategy & Planning</h3>
+                            <p>Comprehensive roadmap with milestone-based deliverables and resource planning.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step" data-step="3">
+                        <div class="step-node"><span>03</span></div>
+                        <div class="step-body">
+                            <h3>Design & Prototyping</h3>
+                            <p>Interactive prototypes and system architectures validated with stakeholders.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step" data-step="4">
+                        <div class="step-node"><span>04</span></div>
+                        <div class="step-body">
+                            <h3>Development & AI</h3>
+                            <p>Build the core system and train custom models on your proprietary data.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step" data-step="5">
+                        <div class="step-node"><span>05</span></div>
+                        <div class="step-body">
+                            <h3>Testing & Audit</h3>
+                            <p>Rigorous security audits, performance benchmarks, and load testing.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-step" data-step="6">
+                        <div class="step-node"><span>06</span></div>
+                        <div class="step-body">
+                            <h3>Launch & Scale</h3>
+                            <p>Seamless deployment with 24/7 monitoring and continuous optimization.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="section testimonials-section">
+            <div class="container center">
+                <span class="section-label"><span class="label-line"></span>TESTIMONIALS</span>
+                <h2 class="section-title reveal-text">What Our Clients <span class="gradient-text-animated">Say</span>
+                </h2>
+                <div class="testimonials-wrapper">
+                    <div class="testimonial-track">
+                        <div class="testimonial-card glass-card">
+                            <div class="quote-mark"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="testimonial-text">"NyxTara transformed our legacy systems into a state-of-the-art
+                                AI powerhouse. The efficiency gains have been incredible — 10x faster processing."</p>
+                            <div class="testimonial-author">
+                                <img src="https://ui-avatars.com/api/?name=Sarah+J&background=7c3aed&color=fff&size=48"
+                                    alt="Sarah J" class="author-avatar">
+                                <div><strong>Sarah Johnson</strong><span>CTO, TechFlow Inc.</span></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card glass-card">
+                            <div class="quote-mark"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="testimonial-text">"Their cybersecurity team detected and neutralized threats we
+                                didn't even know existed. We sleep better at night now."</p>
+                            <div class="testimonial-author">
+                                <img src="https://ui-avatars.com/api/?name=Mark+T&background=06b6d4&color=fff&size=48"
+                                    alt="Mark T" class="author-avatar">
+                                <div><strong>Mark Thompson</strong><span>CISO, SecureVault</span></div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card glass-card">
+                            <div class="quote-mark"><i class="fa-solid fa-quote-left"></i></div>
+                            <p class="testimonial-text">"The cloud migration was seamless — zero downtime and 40% cost
+                                reduction. NyxTara exceeded every expectation."</p>
+                            <div class="testimonial-author">
+                                <img src="https://ui-avatars.com/api/?name=Priya+K&background=8b5cf6&color=fff&size=48"
+                                    alt="Priya K" class="author-avatar">
+                                <div><strong>Priya Kumar</strong><span>VP Engineering, DataScale</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEAM -->
+        <section class="section team-section">
+            <div class="container center">
+                <span class="section-label"><span class="label-line"></span>OUR TEAM</span>
+                <h2 class="section-title reveal-text">Meet the <span class="gradient-text-animated">Minds</span></h2>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar"><img
+                                src="https://ui-avatars.com/api/?name=Alex+Chen&background=0a0a0f&color=7c3aed&size=150&bold=true"
+                                alt="Alex Chen"></div>
+                        <h4>Alex Chen</h4>
+                        <p>CEO & Founder</p>
+                        <div class="member-socials"><a href="#"><i class="fa-brands fa-linkedin"></i></a><a href="#"><i
+                                    class="fa-brands fa-twitter"></i></a></div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar"><img
+                                src="https://ui-avatars.com/api/?name=Maya+Patel&background=0a0a0f&color=06b6d4&size=150&bold=true"
+                                alt="Maya Patel"></div>
+                        <h4>Maya Patel</h4>
+                        <p>Head of AI</p>
+                        <div class="member-socials"><a href="#"><i class="fa-brands fa-linkedin"></i></a><a href="#"><i
+                                    class="fa-brands fa-github"></i></a></div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar"><img
+                                src="https://ui-avatars.com/api/?name=James+Wu&background=0a0a0f&color=8b5cf6&size=150&bold=true"
+                                alt="James Wu"></div>
+                        <h4>James Wu</h4>
+                        <p>Lead Architect</p>
+                        <div class="member-socials"><a href="#"><i class="fa-brands fa-linkedin"></i></a><a href="#"><i
+                                    class="fa-brands fa-github"></i></a></div>
+                    </div>
+                    <div class="team-member">
+                        <div class="member-avatar"><img
+                                src="https://ui-avatars.com/api/?name=Elena+R&background=0a0a0f&color=ec4899&size=150&bold=true"
+                                alt="Elena R"></div>
+                        <h4>Elena Rodriguez</h4>
+                        <p>Security Director</p>
+                        <div class="member-socials"><a href="#"><i class="fa-brands fa-linkedin"></i></a><a href="#"><i
+                                    class="fa-brands fa-twitter"></i></a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOG -->
+        <section class="section blog-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label"><span class="label-line"></span>INSIGHTS</span>
+                    <h2 class="section-title reveal-text">Latest From Our <span
+                            class="gradient-text-animated">Blog</span></h2>
+                </div>
+                <div class="blog-grid">
+                    <article class="blog-card glass-card">
+                        <div class="blog-thumb" style="background:linear-gradient(135deg,#1a1a3e,#0f172a)"></div>
+                        <div class="blog-body">
+                            <span class="blog-date">Oct 12, 2025</span>
+                            <h3>The Future of Autonomous Agents in Enterprise</h3>
+                            <a href="#" class="arrow-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="blog-card glass-card">
+                        <div class="blog-thumb" style="background:linear-gradient(135deg,#164e3e,#0f172a)"></div>
+                        <div class="blog-body">
+                            <span class="blog-date">Sep 28, 2025</span>
+                            <h3>Securing LLMs: A Practical Guide to Zero-Trust AI</h3>
+                            <a href="#" class="arrow-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                    <article class="blog-card glass-card">
+                        <div class="blog-thumb" style="background:linear-gradient(135deg,#312e81,#1e1b4b)"></div>
+                        <div class="blog-body">
+                            <span class="blog-date">Sep 15, 2025</span>
+                            <h3>Scaling Kubernetes for High-Throughput ML Pipelines</h3>
+                            <a href="#" class="arrow-link">Read Article <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <span class="section-label"><span class="label-line"></span>GET IN TOUCH</span>
+                        <h2 class="section-title reveal-text">Let's Build the <span
+                                class="gradient-text-animated">Future</span> Together</h2>
+                        <p class="section-desc reveal-up">Have a project in mind? We'd love to hear from you.</p>
+                        <div class="contact-items">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                                <div>
+                                    <h5>Email Us</h5>
+                                    <p>hello@nyxtara.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                                <div>
+                                    <h5>Call Us</h5>
+                                    <p>+1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                <div>
+                                    <h5>Visit Us</h5>
+                                    <p>101 AI Boulevard, Tech Valley, CA</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-wrap glass-card">
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-field">
+                                <input type="text" id="cf-name" required placeholder=" ">
+                                <label for="cf-name">Your Name</label>
+                                <span class="field-highlight"></span>
+                            </div>
+                            <div class="form-field">
+                                <input type="email" id="cf-email" required placeholder=" ">
+                                <label for="cf-email">Email Address</label>
+                                <span class="field-highlight"></span>
+                            </div>
+                            <div class="form-field">
+                                <select id="cf-service" required>
+                                    <option value="" disabled selected>Select a Service</option>
+                                    <option>AI & Machine Learning</option>
+                                    <option>Cybersecurity</option>
+                                    <option>Cloud Computing</option>
+                                    <option>Web Development</option>
+                                    <option>Other</option>
+                                </select>
+                                <span class="field-highlight"></span>
+                            </div>
+                            <div class="form-field">
+                                <textarea id="cf-message" rows="4" required placeholder=" "></textarea>
+                                <label for="cf-message">Your Message</label>
+                                <span class="field-highlight"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg btn-glow btn-block" data-magnetic>
+                                <span>Send Message</span>
+                                <div class="btn-shimmer"></div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section cta-section">
+            <div class="cta-aurora"></div>
+            <div class="cta-aurora cta-aurora-2"></div>
+            <div class="container center">
+                <h2 class="cta-title reveal-text">Ready to Build Something <br><span
+                        class="gradient-text-animated">Extraordinary?</span></h2>
+                <p class="cta-subtitle reveal-up">Let's discuss how AI can transform your business today.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary btn-xl btn-glow" data-magnetic>
+                        <span>Start Your Project</span>
+                        <div class="btn-shimmer"></div>
+                        <div class="btn-pulse"></div>
+                    </button>
+                    <button class="btn btn-outline btn-xl" data-magnetic>Schedule a Call</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="footer-logo-text">NYXTARA</h2>
+                    <p>Intelligent Solutions. Infinite Possibilities.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <a href="#">About</a><a href="#">Careers</a><a href="#">Blog</a><a href="#">Press</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Services</h4>
+                        <a href="#">AI & ML</a><a href="#">Cloud</a><a href="#">Security</a><a href="#">Development</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <a href="#">Documentation</a><a href="#">Case Studies</a><a href="#">API Reference</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NyxTara Technologies. All rights reserved.</p>
+                <button class="back-to-top" id="backToTop" aria-label="Back to top"><i
+                        class="fa-solid fa-arrow-up"></i></button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ SCRIPTS ============ -->
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+
+    <!-- Lenis -->
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+    <!-- Particles.js -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Vanilla Tilt -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+    <!-- Splitting.js -->
+    <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+
+    <!-- App Scripts -->
+    <script src="js/cursor.js"></script>
+    <script src="js/loader.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
