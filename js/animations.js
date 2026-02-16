@@ -46,6 +46,8 @@
         initCTA();
         initFooter();
         initGlobalEffects();
+        initSectionSeparators();
+        initGradientMeshParallax();
 
         // Refresh ScrollTrigger after all animations are set
         ScrollTrigger.refresh();
@@ -91,18 +93,19 @@
         gsap.set('.hero-badge', { opacity: 0, y: 30 });
         tl.to('.hero-badge', { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' });
 
-        // Hero lines
+        // Hero lines — premium char-by-char
         const heroChars = heroSection.querySelectorAll('.hero-line .char');
         if (heroChars.length) {
-            gsap.set(heroChars, { opacity: 0, y: 80, rotateX: -60 });
+            gsap.set(heroChars, { opacity: 0, y: 80, rotateX: -60, filter: 'blur(8px)' });
             tl.to(heroChars, {
-                opacity: 1, y: 0, rotateX: 0,
+                opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)',
                 stagger: 0.02, duration: 0.7, ease: 'power4.out'
             }, '-=0.3');
         } else {
-            gsap.set('.hero-line', { opacity: 0, y: 60 });
+            gsap.set('.hero-line', { opacity: 0, y: 60, filter: 'blur(6px)' });
             tl.to('.hero-line', {
-                opacity: 1, y: 0, stagger: 0.15, duration: 0.8, ease: 'power3.out'
+                opacity: 1, y: 0, filter: 'blur(0px)',
+                stagger: 0.15, duration: 0.8, ease: 'power3.out'
             }, '-=0.3');
         }
 
@@ -205,11 +208,27 @@
             { y: 0, opacity: 1, stagger: 0.15, duration: 0.7, scrollTrigger: { trigger: section, start: 'top 70%' } }
         );
 
-        // Stat cards
+        // Stat cards with shine sweep
         gsap.fromTo('.stat-card',
             { scale: 0.85, opacity: 0 },
             { scale: 1, opacity: 1, stagger: 0.12, duration: 0.6, ease: 'back.out(1.5)', scrollTrigger: { trigger: '.stats-grid', start: 'top 85%' } }
         );
+
+        // Shine sweep on stat cards
+        document.querySelectorAll('.stat-card').forEach(card => {
+            const shine = document.createElement('div');
+            shine.style.cssText = `
+                position:absolute;top:0;left:-100%;width:60%;height:100%;
+                background:linear-gradient(90deg,transparent,rgba(255,255,255,0.04),transparent);
+                pointer-events:none;z-index:1;transform:skewX(-15deg);
+            `;
+            card.style.position = 'relative';
+            card.style.overflow = 'hidden';
+            card.appendChild(shine);
+            card.addEventListener('mouseenter', () => {
+                gsap.fromTo(shine, { left: '-100%' }, { left: '200%', duration: 0.8, ease: 'power2.inOut' });
+            });
+        });
 
         // Count up
         document.querySelectorAll('.stat-number[data-count]').forEach(num => {
@@ -245,13 +264,13 @@
             { y: 0, opacity: 1, duration: 0.8, scrollTrigger: { trigger: section, start: 'top 75%' } }
         );
 
-        // Batch bento cards
+        // Batch bento cards with stagger cascade
         const bentoCards = gsap.utils.toArray('.bento-card');
         bentoCards.forEach((card, i) => {
             gsap.fromTo(card,
-                { y: 60, opacity: 0, scale: 0.95 },
+                { y: 60, opacity: 0, scale: 0.95, filter: 'blur(4px)' },
                 {
-                    y: 0, opacity: 1, scale: 1,
+                    y: 0, opacity: 1, scale: 1, filter: 'blur(0px)',
                     duration: 0.7, ease: 'power3.out',
                     delay: i * 0.08,
                     scrollTrigger: { trigger: card, start: 'top 90%' }
@@ -808,6 +827,65 @@
                 onComplete: () => beam.remove()
             });
         }, 8000);
+
+        // Hover parallax on glass-cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                gsap.to(card, {
+                    rotateY: x * 5, rotateX: -y * 5,
+                    duration: 0.4, ease: 'power2.out',
+                    transformPerspective: 1000
+                });
+            });
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, { rotateY: 0, rotateX: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' });
+            });
+        });
+
+        // Magnetic effect on nav links
+        document.querySelectorAll('.arrow-link').forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                gsap.to(link.querySelector('i'), { x: 5, duration: 0.3, ease: 'power2.out' });
+            });
+            link.addEventListener('mouseleave', () => {
+                gsap.to(link.querySelector('i'), { x: 0, duration: 0.3, ease: 'power2.out' });
+            });
+        });
+    }
+
+    /* ============================================
+       SECTION SEPARATORS
+       ============================================ */
+    function initSectionSeparators() {
+        document.querySelectorAll('.section-separator').forEach(sep => {
+            gsap.fromTo(sep,
+                { scaleX: 0, opacity: 0 },
+                {
+                    scaleX: 1, opacity: 1, duration: 1.2, ease: 'power2.inOut',
+                    scrollTrigger: { trigger: sep, start: 'top 90%' }
+                }
+            );
+        });
+    }
+
+    /* ============================================
+       GRADIENT MESH PARALLAX
+       ============================================ */
+    function initGradientMeshParallax() {
+        document.querySelectorAll('.gradient-mesh').forEach(mesh => {
+            gsap.to(mesh, {
+                y: -50,
+                scrollTrigger: {
+                    trigger: mesh.parentElement,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 1
+                }
+            });
+        });
     }
 
 })();
