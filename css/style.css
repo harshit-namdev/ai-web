@@ -1050,6 +1050,21 @@ button {
     overflow: hidden;
 }
 
+.solution-visual img,
+.project-img-inner img,
+.blog-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.project-img-inner {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
 .solution-visual::before {
     content: '';
     position: absolute;

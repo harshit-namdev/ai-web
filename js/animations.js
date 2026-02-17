@@ -559,37 +559,15 @@ function initGlobalEffects() {
         });
     });
 
-    // Scroll velocity skew
-    let skewSetter = gsap.quickSetter('.hero-content, .section-title', 'skewY', 'deg');
-    let proxy = { skew: 0 };
-    ScrollTrigger.create({
-        onUpdate: (self) => {
-            const skew = Math.min(Math.max(self.getVelocity() / -800, -3), 3);
-            if (Math.abs(skew) > Math.abs(proxy.skew)) {
-                proxy.skew = skew;
-                gsap.to(proxy, {
-                    skew: 0, duration: 0.8, ease: 'power3.out',
-                    overwrite: true,
-                    onUpdate: () => skewSetter(proxy.skew)
-                });
-            }
-        }
-    });
+
 }
 
 /* ================================================
    MARQUEE VELOCITY CONTROL
    ================================================ */
 function initMarquees() {
-    document.querySelectorAll('.marquee-track').forEach(track => {
-        ScrollTrigger.create({
-            onUpdate: (self) => {
-                const velocity = Math.abs(self.getVelocity());
-                const speedMultiplier = Math.min(1 + velocity / 2000, 4);
-                gsap.to(track, { timeScale: speedMultiplier, duration: 0.3, overwrite: true });
-            }
-        });
-    });
+    // Marquees use pure CSS animation — no JS velocity control needed
+    // The CSS `animation: marquee-scroll` handles smooth infinite scroll
 }
 
 /* ================================================
