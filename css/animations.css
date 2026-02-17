@@ -48,19 +48,42 @@
 /* Aurora drift */
 @keyframes aurora-drift {
     0% {
-        transform: translate(0, 0) scale(1);
+        transform: translate(0, 0) scale(1) rotate(0deg);
     }
 
-    33% {
-        transform: translate(50px, -30px) scale(1.1);
+    25% {
+        transform: translate(60px, -40px) scale(1.15) rotate(2deg);
     }
 
-    66% {
-        transform: translate(-30px, 40px) scale(0.95);
+    50% {
+        transform: translate(-40px, 50px) scale(0.9) rotate(-1deg);
+    }
+
+    75% {
+        transform: translate(30px, -20px) scale(1.05) rotate(1deg);
     }
 
     100% {
-        transform: translate(0, 0) scale(1);
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+}
+
+/* Aurora drift variant 2 */
+@keyframes aurora-drift-2 {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+
+    33% {
+        transform: translate(-50px, 60px) scale(1.2) rotate(-3deg);
+    }
+
+    66% {
+        transform: translate(40px, -30px) scale(0.85) rotate(2deg);
+    }
+
+    100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
     }
 }
 
@@ -81,18 +104,18 @@
     }
 }
 
-/* Shimmer sweep for buttons */
+/* Shimmer sweep for buttons/badges */
 @keyframes shimmer-sweep {
     0% {
         left: -100%;
     }
 
     100% {
-        left: 100%;
+        left: 200%;
     }
 }
 
-/* Orbit ring rotation (used as defaults; GSAP will override) */
+/* Orbit ring rotation */
 @keyframes orbit-spin {
     from {
         transform: rotate(0deg);
@@ -113,7 +136,7 @@
     }
 }
 
-/* Floating bounce subtle */
+/* Floating bounce */
 @keyframes float-y {
 
     0%,
@@ -126,7 +149,7 @@
     }
 }
 
-/* Noise grain (optional animated version) */
+/* Noise grain movement */
 @keyframes noise-move {
     0% {
         transform: translate(0, 0);
@@ -173,7 +196,7 @@
     }
 }
 
-/* Card border angle spin (CSS only gradient rotation) */
+/* Card border angle spin */
 @property --glow-angle {
     syntax: '<angle>';
     initial-value: 0deg;
@@ -229,4 +252,218 @@
 
 .btn-pulse {
     animation: btn-pulse-ring 2s ease-out infinite;
+}
+
+/* ---- METEOR FALL ---- */
+@keyframes meteor-fall {
+    0% {
+        transform: translateX(0) translateY(0) rotate(215deg);
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-600px) translateY(600px) rotate(215deg);
+        opacity: 0;
+    }
+}
+
+/* ---- BADGE SHIMMER ---- */
+@keyframes badge-shimmer {
+    0% {
+        left: -100%;
+    }
+
+    50%,
+    100% {
+        left: 200%;
+    }
+}
+
+/* ---- BORDER BEAM ---- */
+@property --border-beam-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes border-beam-rotate {
+    from {
+        --border-beam-angle: 0deg;
+    }
+
+    to {
+        --border-beam-angle: 360deg;
+    }
+}
+
+/* ---- SPARKLE TWINKLE ---- */
+@keyframes sparkle-twinkle {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+    }
+}
+
+/* ---- WAVE TEXT BOB ---- */
+@keyframes wave-bob {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+/* ---- LAMP CONE ---- */
+@keyframes lamp-pulse {
+
+    0%,
+    100% {
+        opacity: 0.08;
+        transform: scaleY(1) scaleX(1);
+    }
+
+    50% {
+        opacity: 0.12;
+        transform: scaleY(1.02) scaleX(1.01);
+    }
+}
+
+/* ---- CURSOR GLOW PULSE ---- */
+@keyframes cursor-glow-pulse {
+
+    0%,
+    100% {
+        opacity: 0.15;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    50% {
+        opacity: 0.25;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+/* ---- MARQUEE INFINITE ---- */
+@keyframes marquee-scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---- PRELOADER LINE ---- */
+@keyframes preloader-line-grow {
+    0% {
+        width: 0;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
+/* ---- CLICK RIPPLE ---- */
+@keyframes click-ripple {
+    0% {
+        transform: scale(0);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* ---- GLITCH TEXT ---- */
+@keyframes glitch-skew {
+    0% {
+        transform: skew(0deg);
+    }
+
+    20% {
+        transform: skew(-2deg);
+    }
+
+    40% {
+        transform: skew(1deg);
+    }
+
+    60% {
+        transform: skew(-3deg);
+    }
+
+    80% {
+        transform: skew(1deg);
+    }
+
+    100% {
+        transform: skew(0deg);
+    }
+}
+
+@keyframes glitch-1 {
+
+    0%,
+    100% {
+        clip-path: inset(0 0 100% 0);
+    }
+
+    20% {
+        clip-path: inset(20% 0 60% 0);
+    }
+
+    40% {
+        clip-path: inset(80% 0 5% 0);
+    }
+
+    60% {
+        clip-path: inset(10% 0 80% 0);
+    }
+
+    80% {
+        clip-path: inset(50% 0 30% 0);
+    }
+}
+
+@keyframes glitch-2 {
+
+    0%,
+    100% {
+        clip-path: inset(100% 0 0 0);
+    }
+
+    20% {
+        clip-path: inset(60% 0 15% 0);
+    }
+
+    40% {
+        clip-path: inset(5% 0 75% 0);
+    }
+
+    60% {
+        clip-path: inset(70% 0 10% 0);
+    }
+
+    80% {
+        clip-path: inset(25% 0 50% 0);
+    }
 }

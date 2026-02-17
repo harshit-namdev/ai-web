@@ -1,116 +1,101 @@
 /* ================================================
-   NAVBAR — scroll behavior, glassmorphism, mobile
+   NYXTARA — NAVBAR SYSTEM
    ================================================ */
 (function () {
     const navbar = document.getElementById('navbar');
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
-    const mobileLinks = document.querySelectorAll('.mobile-link');
-    const navLinks = document.querySelectorAll('.nav-link');
-
     if (!navbar) return;
 
-    /* ---- SCROLL — glassmorphism + hide/show ---- */
     let lastScroll = 0;
-    let ticking = false;
+    const SCROLL_THRESHOLD = 80;
 
-    function updateNavbar() {
-        const scrollY = window.scrollY || window.pageYOffset;
+    /* ---- Scroll-based capsule morph + hide/show ---- */
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.scrollY;
 
-        // Glassmorphism toggle
-        if (scrollY > 80) {
+        // Glass capsule morph
+        if (currentScroll > SCROLL_THRESHOLD) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
 
         // Hide on scroll down, show on scroll up
-        if (scrollY > 500) {
-            if (scrollY > lastScroll && !navbar.classList.contains('hidden')) {
-                navbar.classList.add('hidden');
-            } else if (scrollY < lastScroll && navbar.classList.contains('hidden')) {
-                navbar.classList.remove('hidden');
-            }
+        if (currentScroll > lastScroll && currentScroll > 300) {
+            navbar.classList.add('hidden');
         } else {
             navbar.classList.remove('hidden');
         }
+        lastScroll = currentScroll;
+    });
 
-        lastScroll = scrollY;
-        ticking = false;
-    }
-
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            requestAnimationFrame(updateNavbar);
-            ticking = true;
-        }
-    }, { passive: true });
-
-    /* ---- ACTIVE LINK from scroll position ---- */
+    /* ---- Active link highlight ---- */
     const sections = document.querySelectorAll('section[id]');
-    function highlightNav() {
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateActiveLink() {
         const scrollY = window.scrollY + 200;
         sections.forEach(section => {
             const top = section.offsetTop;
             const height = section.offsetHeight;
             const id = section.getAttribute('id');
-            const link = document.querySelector(`.nav-link[href="#${id}"]`);
-            if (link) {
-                if (scrollY >= top && scrollY < top + height) {
-                    navLinks.forEach(l => l.classList.remove('active'));
-                    link.classList.add('active');
-                }
+            if (scrollY >= top && scrollY < top + height) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + id) {
+                        link.classList.add('active');
+                    }
+                });
             }
         });
     }
-    window.addEventListener('scroll', highlightNav, { passive: true });
+    window.addEventListener('scroll', updateActiveLink);
 
-    /* ---- SMOOTH SCROLL nav links ---- */
+    /* ---- Smooth scroll on nav click ---- */
     document.querySelectorAll('.nav-link, .mobile-link').forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
-            const id = link.getAttribute('href');
-            const target = document.querySelector(id);
-            if (target) {
-                gsap.to(window, {
-                    scrollTo: { y: target, offsetY: 80 },
-                    duration: 1.2,
-                    ease: 'power3.inOut'
-                });
-            }
-            // Close mobile menu
+            const target = document.querySelector(link.getAttribute('href'));
+            if (!target) return;
+
+            // Close mobile menu if open
             if (mobileMenu && mobileMenu.classList.contains('active')) {
-                closeMobileMenu();
+                mobileMenu.classList.remove('active');
+                hamburger.classList.remove('active');
+                document.body.style.overflow = '';
             }
+
+            gsap.to(window, {
+                scrollTo: { y: target, offsetY: 80 },
+                duration: 1.2,
+                ease: 'power3.inOut'
+            });
         });
     });
 
-    /* ---- MOBILE MENU ---- */
-    function openMobileMenu() {
-        hamburger.classList.add('active');
-        mobileMenu.classList.add('active');
-        gsap.fromTo(mobileLinks, { y: 30, opacity: 0 }, {
-            y: 0, opacity: 1, stagger: 0.1, duration: 0.5, ease: 'power3.out', delay: 0.2
-        });
-    }
-    function closeMobileMenu() {
-        hamburger.classList.remove('active');
-        mobileMenu.classList.remove('active');
-        gsap.set(mobileLinks, { y: 30, opacity: 0 });
-    }
-    if (hamburger) {
+    /* ---- Mobile Menu ---- */
+    if (hamburger && mobileMenu) {
         hamburger.addEventListener('click', () => {
-            if (mobileMenu.classList.contains('active')) {
-                closeMobileMenu();
-            } else {
-                openMobileMenu();
+            const isOpen = hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+
+            if (isOpen) {
+                // Animate mobile links in
+                gsap.fromTo('.mobile-link',
+                    { y: 40, opacity: 0 },
+                    { y: 0, opacity: 1, stagger: 0.08, duration: 0.5, ease: 'power3.out', delay: 0.2 }
+                );
             }
         });
     }
 
-    /* ---- NAVBAR ENTRY ANIMATION ---- */
+    /* ---- Navbar entry animation ---- */
     window.addEventListener('preloader-done', () => {
-        gsap.from(navbar, { y: -100, opacity: 0, duration: 0.8, ease: 'power3.out' });
-        gsap.from('.nav-link', { y: -15, opacity: 0, stagger: 0.08, duration: 0.5, ease: 'back.out(1.7)', delay: 0.3 });
+        gsap.fromTo(navbar,
+            { y: -100, opacity: 0 },
+            { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.3 }
+        );
     });
 })();

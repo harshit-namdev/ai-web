@@ -31,38 +31,46 @@
 
 <body class="dark-theme">
 
+    <!-- SVG Noise Filter (for grain overlay) -->
+    <svg class="svg-filters" style="position:absolute;width:0;height:0">
+        <defs>
+            <filter id="noise-filter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"
+                    id="turbulence" />
+                <feColorMatrix type="saturate" values="0" />
+            </filter>
+        </defs>
+    </svg>
+
     <!-- Scroll Progress Bar -->
     <div class="scroll-progress-bar"></div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot"></div>
-    <div class="cursor-circle"></div>
+    <div class="cursor-circle"><span class="cursor-text"></span></div>
+    <div class="cursor-glow"></div>
 
     <!-- Noise Overlay -->
     <div class="noise-overlay"></div>
 
-    <!-- Preloader -->
+    <!-- ============ PRELOADER ============ -->
     <div class="preloader" id="preloader">
         <div class="preloader-content">
-            <div class="preloader-logo">
-                <svg viewBox="0 0 100 100" class="preloader-svg">
-                    <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="none" stroke="url(#preload-grad)"
-                        stroke-width="2" class="preloader-hex" />
-                    <polygon points="50,25 71.5,37.5 71.5,62.5 50,75 28.5,62.5 28.5,37.5" fill="url(#preload-grad)"
-                        class="preloader-hex-inner" />
-                    <defs>
-                        <linearGradient id="preload-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#7c3aed" />
-                            <stop offset="100%" stop-color="#06b6d4" />
-                        </linearGradient>
-                    </defs>
-                </svg>
+            <div class="preloader-counter">000</div>
+            <div class="preloader-line-wrap">
+                <div class="preloader-line"></div>
             </div>
-            <div class="preloader-text">NYXTARA</div>
-            <div class="preloader-counter">0%</div>
+            <div class="preloader-brand">NYXTARA</div>
         </div>
-        <div class="preloader-overlay-top"></div>
-        <div class="preloader-overlay-bottom"></div>
+        <div class="preloader-columns">
+            <div class="preloader-col"></div>
+            <div class="preloader-col"></div>
+            <div class="preloader-col"></div>
+            <div class="preloader-col"></div>
+            <div class="preloader-col"></div>
+            <div class="preloader-col"></div>
+            <div class="preloader-col"></div>
+        </div>
     </div>
 
     <!-- ============ NAVBAR ============ -->
@@ -84,17 +92,38 @@
             </a>
 
             <div class="nav-links">
-                <a href="#home" class="nav-link active" data-magnetic>Home</a>
-                <a href="#about" class="nav-link" data-magnetic>About</a>
-                <a href="#services" class="nav-link" data-magnetic>Services</a>
-                <a href="#solutions" class="nav-link" data-magnetic>Solutions</a>
-                <a href="#tech" class="nav-link" data-magnetic>Tech</a>
-                <a href="#work" class="nav-link" data-magnetic>Work</a>
-                <a href="#contact" class="nav-link" data-magnetic>Contact</a>
+                <a href="#home" class="nav-link active" data-magnetic>
+                    <span class="link-text"><span class="link-inner">Home</span><span
+                            class="link-inner link-clone">Home</span></span>
+                </a>
+                <a href="#about" class="nav-link" data-magnetic>
+                    <span class="link-text"><span class="link-inner">About</span><span
+                            class="link-inner link-clone">About</span></span>
+                </a>
+                <a href="#services" class="nav-link" data-magnetic>
+                    <span class="link-text"><span class="link-inner">Services</span><span
+                            class="link-inner link-clone">Services</span></span>
+                </a>
+                <a href="#solutions" class="nav-link" data-magnetic>
+                    <span class="link-text"><span class="link-inner">Solutions</span><span
+                            class="link-inner link-clone">Solutions</span></span>
+                </a>
+                <a href="#tech" class="nav-link" data-magnetic>
+                    <span class="link-text"><span class="link-inner">Tech</span><span
+                            class="link-inner link-clone">Tech</span></span>
+                </a>
+                <a href="#work" class="nav-link" data-magnetic>
+                    <span class="link-text"><span class="link-inner">Work</span><span
+                            class="link-inner link-clone">Work</span></span>
+                </a>
+                <a href="#contact" class="nav-link" data-magnetic>
+                    <span class="link-text"><span class="link-inner">Contact</span><span
+                            class="link-inner link-clone">Contact</span></span>
+                </a>
             </div>
 
             <div class="nav-actions">
-                <button class="btn btn-primary btn-sm btn-glow" data-magnetic>
+                <button class="btn btn-primary btn-sm btn-glow nav-cta" data-magnetic>
                     <span>Get Started</span>
                     <div class="btn-shimmer"></div>
                 </button>
@@ -124,23 +153,41 @@
         <!-- HERO -->
         <section id="home" class="hero-section">
             <div id="particles-js" class="hero-particles"></div>
-            <div class="hero-gradient-orb orb-1"></div>
-            <div class="hero-gradient-orb orb-2"></div>
             <div class="hero-grid-bg"></div>
 
-            <!-- Floating Elements -->
+            <!-- Aurora Blobs -->
+            <div class="aurora-container">
+                <div class="aurora-blob blob-1"></div>
+                <div class="aurora-blob blob-2"></div>
+                <div class="aurora-blob blob-3"></div>
+                <div class="aurora-blob blob-4"></div>
+                <div class="aurora-blob blob-5"></div>
+            </div>
+
+            <!-- Meteor Container -->
+            <div class="meteor-container" id="meteorContainer"></div>
+
+            <!-- Floating Elements with depth layers -->
             <div class="floating-elements">
-                <div class="float-el el-bracket-l" aria-hidden="true">{</div>
-                <div class="float-el el-bracket-r" aria-hidden="true">}</div>
-                <div class="float-el el-tag" aria-hidden="true">&lt;/&gt;</div>
-                <div class="float-el el-chip" aria-hidden="true"><i class="fa-solid fa-microchip"></i></div>
-                <div class="float-el el-node" aria-hidden="true"><i class="fa-solid fa-circle-nodes"></i></div>
+                <div class="float-el el-bracket-l" data-depth="1" aria-hidden="true">{</div>
+                <div class="float-el el-bracket-r" data-depth="2" aria-hidden="true">}</div>
+                <div class="float-el el-tag" data-depth="3" aria-hidden="true">&lt;/&gt;</div>
+                <div class="float-el el-chip" data-depth="1" aria-hidden="true"><i class="fa-solid fa-microchip"></i>
+                </div>
+                <div class="float-el el-node" data-depth="2" aria-hidden="true"><i class="fa-solid fa-circle-nodes"></i>
+                </div>
+                <div class="float-el el-hex" data-depth="3" aria-hidden="true"><i class="fa-solid fa-hexagon-check"></i>
+                </div>
+                <div class="float-el el-binary" data-depth="1" aria-hidden="true">01010</div>
+                <div class="float-el el-circle" data-depth="2" aria-hidden="true"></div>
+                <div class="float-el el-triangle" data-depth="3" aria-hidden="true"></div>
             </div>
 
             <div class="hero-content container">
                 <div class="hero-badge">
                     <span class="badge-dot"></span>
                     <span>Pioneering AI-First Solutions</span>
+                    <div class="badge-shimmer"></div>
                 </div>
                 <h1 class="hero-title">
                     <span class="hero-line" data-splitting>We Build The Future</span>
@@ -152,10 +199,12 @@
                     <button class="btn btn-primary btn-lg btn-glow" data-magnetic>
                         <span>Explore Solutions</span>
                         <div class="btn-shimmer"></div>
+                        <div class="btn-fill"></div>
                     </button>
                     <button class="btn btn-outline btn-lg" data-magnetic>
                         <i class="fa-solid fa-play"></i>
                         <span>Watch Demo</span>
+                        <div class="btn-fill"></div>
                     </button>
                 </div>
             </div>
@@ -173,43 +222,86 @@
                     <div class="logo-item"><i class="fa-brands fa-node-js"></i></div>
                     <div class="logo-item"><i class="fa-brands fa-figma"></i></div>
                     <div class="logo-item"><i class="fa-brands fa-slack"></i></div>
+                    <!-- Duplicates for infinite seamless loop -->
+                    <div class="logo-item"><i class="fa-brands fa-google"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-aws"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-microsoft"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-stripe"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-react"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-docker"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-python"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-node-js"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-figma"></i></div>
+                    <div class="logo-item"><i class="fa-brands fa-slack"></i></div>
                 </div>
             </div>
         </section>
 
-        <div class="section-separator"></div>
+        <!-- MARQUEE DIVIDER 1 -->
+        <div class="marquee-divider">
+            <div class="marquee-track marquee-track-1">
+                <span class="marquee-word filled">NYXTARA</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word">AI SOLUTIONS</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word filled">INNOVATION</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word">TECHNOLOGY</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word filled">NYXTARA</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word">AI SOLUTIONS</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word filled">INNOVATION</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word">TECHNOLOGY</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word filled">NYXTARA</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word">AI SOLUTIONS</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word filled">INNOVATION</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word">TECHNOLOGY</span>
+                <span class="marquee-dot">•</span>
+            </div>
+        </div>
 
         <!-- ABOUT -->
         <section id="about" class="section about-section">
             <div class="gradient-mesh"></div>
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label"><span class="label-line"></span>ABOUT US</span>
+                    <span class="section-label" data-scramble><span class="label-line"></span>ABOUT US</span>
                 </div>
                 <div class="about-grid">
                     <div class="about-content">
                         <h2 class="section-title reveal-text">Transforming Ideas Into <span
                                 class="gradient-text-animated">Intelligent Reality</span></h2>
-                        <p class="about-text reveal-up">At NyxTara, we believe that the future belongs to those who
+                        <p class="about-text scroll-color-fill">At NyxTara, we believe that the future belongs to those
+                            who
                             innovate. We don't just write code — we architect ecosystems where artificial intelligence
-                            meets human creativity.</p>
-                        <p class="about-text reveal-up">From predictive analytics to autonomous agents, our mission is
+                            meets human creativity. From predictive analytics to autonomous agents, our mission is
                             to democratize advanced technology for businesses ready to scale beyond limits.</p>
                     </div>
                     <div class="stats-grid">
-                        <div class="stat-card glass-card">
+                        <div class="stat-card glass-card spotlight-card">
+                            <div class="card-spotlight"></div>
                             <span class="stat-number" data-count="150">0</span><span class="stat-suffix">+</span>
                             <span class="stat-label">Projects Delivered</span>
                         </div>
-                        <div class="stat-card glass-card">
+                        <div class="stat-card glass-card spotlight-card">
+                            <div class="card-spotlight"></div>
                             <span class="stat-number" data-count="50">0</span><span class="stat-suffix">+</span>
                             <span class="stat-label">AI Models Deployed</span>
                         </div>
-                        <div class="stat-card glass-card">
+                        <div class="stat-card glass-card spotlight-card">
+                            <div class="card-spotlight"></div>
                             <span class="stat-number" data-count="99">0</span><span class="stat-suffix">%</span>
                             <span class="stat-label">Uptime Guarantee</span>
                         </div>
-                        <div class="stat-card glass-card">
+                        <div class="stat-card glass-card spotlight-card">
+                            <div class="card-spotlight"></div>
                             <span class="stat-text-val">24/7</span>
                             <span class="stat-label">Global Support</span>
                         </div>
@@ -226,7 +318,7 @@
             <div class="gradient-mesh"></div>
             <div class="container">
                 <div class="section-header center">
-                    <span class="section-label"><span class="label-line"></span>WHAT WE DO</span>
+                    <span class="section-label" data-scramble><span class="label-line"></span>WHAT WE DO</span>
                     <h2 class="section-title reveal-text">Services That Drive <span
                             class="gradient-text-animated">Innovation</span></h2>
                 </div>
@@ -311,7 +403,7 @@
         <section id="solutions" class="section solutions-section">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label"><span class="label-line"></span>SOLUTIONS</span>
+                    <span class="section-label" data-scramble><span class="label-line"></span>SOLUTIONS</span>
                     <h2 class="section-title reveal-text">Tailored Solutions for <br>Every Challenge</h2>
                 </div>
             </div>
@@ -367,7 +459,7 @@
         <section id="tech" class="section tech-section">
             <div class="gradient-mesh"></div>
             <div class="container center">
-                <span class="section-label"><span class="label-line"></span>THE STACK</span>
+                <span class="section-label" data-scramble><span class="label-line"></span>THE STACK</span>
                 <h2 class="section-title reveal-text">Technologies We <span class="gradient-text-animated">Master</span>
                 </h2>
                 <div class="orbit-container">
@@ -409,7 +501,7 @@
             <div class="container">
                 <div class="features-layout">
                     <div class="features-left">
-                        <span class="section-label"><span class="label-line"></span>WHY NYXTARA</span>
+                        <span class="section-label" data-scramble><span class="label-line"></span>WHY NYXTARA</span>
                         <h2 class="section-title reveal-text">What Sets Us <span
                                 class="gradient-text-animated">Apart</span></h2>
                         <p class="section-desc reveal-up">We don't just follow trends — we define them. Our approach
@@ -458,7 +550,7 @@
             <div class="gradient-mesh"></div>
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label"><span class="label-line"></span>OUR WORK</span>
+                    <span class="section-label" data-scramble><span class="label-line"></span>OUR WORK</span>
                     <h2 class="section-title reveal-text">Projects That Speak <span
                             class="gradient-text-animated">Results</span></h2>
                 </div>
@@ -468,6 +560,7 @@
                             <div class="project-img-inner"
                                 style="background: linear-gradient(135deg, #1a1a3e 0%, #2d1654 50%, #0f172a 100%)">
                             </div>
+                            <div class="block-reveal"></div>
                         </div>
                         <div class="project-info">
                             <h3>AI-Powered Healthcare Diagnostics</h3>
@@ -483,6 +576,7 @@
                             <div class="project-img-inner"
                                 style="background: linear-gradient(135deg, #0f172a 0%, #164e3e 50%, #1a1a2e 100%)">
                             </div>
+                            <div class="block-reveal"></div>
                         </div>
                         <div class="project-info">
                             <h3>Real-time Threat Detection</h3>
@@ -499,6 +593,7 @@
                             <div class="project-img-inner"
                                 style="background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0c0a1f 100%)">
                             </div>
+                            <div class="block-reveal"></div>
                         </div>
                         <div class="project-info">
                             <h3>Cloud Migration — Fortune 500</h3>
@@ -513,21 +608,51 @@
             </div>
         </section>
 
-        <div class="section-separator"></div>
+        <!-- MARQUEE DIVIDER 2 -->
+        <div class="marquee-divider">
+            <div class="marquee-track marquee-track-2">
+                <span class="marquee-word">ARTIFICIAL INTELLIGENCE</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word filled">CYBERSECURITY</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word">CLOUD NATIVE</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word filled">MACHINE LEARNING</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word">ARTIFICIAL INTELLIGENCE</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word filled">CYBERSECURITY</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word">CLOUD NATIVE</span>
+                <span class="marquee-dot">•</span>
+                <span class="marquee-word filled">MACHINE LEARNING</span>
+                <span class="marquee-dot">•</span>
+            </div>
+        </div>
 
         <!-- PROCESS -->
         <section id="process" class="section process-section">
             <div class="gradient-mesh"></div>
             <div class="container center">
-                <span class="section-label"><span class="label-line"></span>OUR PROCESS</span>
+                <span class="section-label" data-scramble><span class="label-line"></span>OUR PROCESS</span>
                 <h2 class="section-title reveal-text">From Vision to <span class="gradient-text-animated">Reality</span>
                 </h2>
             </div>
             <div class="container">
                 <div class="timeline">
-                    <div class="timeline-line">
-                        <div class="timeline-line-fill"></div>
-                    </div>
+                    <svg class="timeline-svg" preserveAspectRatio="none">
+                        <line class="timeline-svg-line" x1="50%" y1="0" x2="50%" y2="100%"
+                            stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+                        <line class="timeline-svg-line-fill" x1="50%" y1="0" x2="50%" y2="100%" stroke="url(#tl-grad)"
+                            stroke-width="2" />
+                        <defs>
+                            <linearGradient id="tl-grad" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#7c3aed" />
+                                <stop offset="100%" stop-color="#06b6d4" />
+                            </linearGradient>
+                        </defs>
+                        <circle class="timeline-dot" cx="50%" cy="0" r="6" fill="#7c3aed" />
+                    </svg>
                     <div class="timeline-step" data-step="1">
                         <div class="step-node"><span>01</span></div>
                         <div class="step-body">
@@ -577,7 +702,7 @@
         <!-- TESTIMONIALS -->
         <section class="section testimonials-section">
             <div class="container center">
-                <span class="section-label"><span class="label-line"></span>TESTIMONIALS</span>
+                <span class="section-label" data-scramble><span class="label-line"></span>TESTIMONIALS</span>
                 <h2 class="section-title reveal-text">What Our Clients <span class="gradient-text-animated">Say</span>
                 </h2>
                 <div class="testimonials-wrapper">
@@ -620,7 +745,7 @@
         <!-- TEAM -->
         <section class="section team-section">
             <div class="container center">
-                <span class="section-label"><span class="label-line"></span>OUR TEAM</span>
+                <span class="section-label" data-scramble><span class="label-line"></span>OUR TEAM</span>
                 <h2 class="section-title reveal-text">Meet the <span class="gradient-text-animated">Minds</span></h2>
                 <div class="team-grid">
                     <div class="team-member">
@@ -667,7 +792,7 @@
         <section class="section blog-section">
             <div class="container">
                 <div class="section-header">
-                    <span class="section-label"><span class="label-line"></span>INSIGHTS</span>
+                    <span class="section-label" data-scramble><span class="label-line"></span>INSIGHTS</span>
                     <h2 class="section-title reveal-text">Latest From Our <span
                             class="gradient-text-animated">Blog</span></h2>
                 </div>
@@ -705,7 +830,7 @@
             <div class="container">
                 <div class="contact-grid">
                     <div class="contact-info">
-                        <span class="section-label"><span class="label-line"></span>GET IN TOUCH</span>
+                        <span class="section-label" data-scramble><span class="label-line"></span>GET IN TOUCH</span>
                         <h2 class="section-title reveal-text">Let's Build the <span
                                 class="gradient-text-animated">Future</span> Together</h2>
                         <p class="section-desc reveal-up">Have a project in mind? We'd love to hear from you.</p>
@@ -775,8 +900,12 @@
 
         <!-- CTA -->
         <section class="section cta-section">
+            <div class="lamp-effect">
+                <div class="lamp-cone"></div>
+            </div>
             <div class="cta-aurora"></div>
             <div class="cta-aurora cta-aurora-2"></div>
+            <div class="sparkle-container" id="sparkleContainer"></div>
             <div class="container center">
                 <h2 class="cta-title reveal-text">Ready to Build Something <br><span
                         class="gradient-text-animated">Extraordinary?</span></h2>
@@ -797,6 +926,11 @@
     <!-- FOOTER -->
     <footer class="footer">
         <div class="container">
+            <div class="footer-giant-text">
+                <span class="giant-char">N</span><span class="giant-char">Y</span><span class="giant-char">X</span><span
+                    class="giant-char">T</span><span class="giant-char">A</span><span class="giant-char">R</span><span
+                    class="giant-char">A</span>
+            </div>
             <div class="footer-top">
                 <div class="footer-brand">
                     <h2 class="footer-logo-text">NYXTARA</h2>
@@ -829,8 +963,20 @@
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2026 NyxTara Technologies. All rights reserved.</p>
-                <button class="back-to-top" id="backToTop" aria-label="Back to top"><i
-                        class="fa-solid fa-arrow-up"></i></button>
+                <button class="back-to-top" id="backToTop" aria-label="Back to top">
+                    <svg class="btt-progress" viewBox="0 0 44 44">
+                        <circle cx="22" cy="22" r="20" stroke="rgba(255,255,255,0.08)" stroke-width="2" fill="none" />
+                        <circle class="btt-progress-circle" cx="22" cy="22" r="20" stroke="url(#btt-g)" stroke-width="2"
+                            fill="none" stroke-dasharray="125.66" stroke-dashoffset="125.66" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="btt-g" x1="0" y1="0" x2="44" y2="44">
+                                <stop stop-color="#7c3aed" />
+                                <stop offset="1" stop-color="#06b6d4" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <i class="fa-solid fa-arrow-up"></i>
+                </button>
             </div>
         </div>
     </footer>

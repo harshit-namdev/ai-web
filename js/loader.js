@@ -1,56 +1,58 @@
 /* ================================================
-   PRELOADER — counter, logo SVG draw, split reveal
+   NYXTARA — CINEMATIC PRELOADER
    ================================================ */
 (function () {
-    const preloader = document.querySelector('.preloader');
+    const preloader = document.getElementById('preloader');
     if (!preloader) return;
 
-    const hex = preloader.querySelector('.preloader-hex');
-    const text = preloader.querySelector('.preloader-text');
     const counter = preloader.querySelector('.preloader-counter');
-    const overlayTop = preloader.querySelector('.preloader-overlay-top');
-    const overlayBottom = preloader.querySelector('.preloader-overlay-bottom');
+    const line = preloader.querySelector('.preloader-line');
+    const brand = preloader.querySelector('.preloader-brand');
+    const cols = preloader.querySelectorAll('.preloader-col');
 
-    // Set initial states
-    gsap.set(text, { opacity: 0, y: 20 });
-    gsap.set(counter, { opacity: 0 });
-
-    // SVG draw
-    if (hex) {
-        const len = hex.getTotalLength ? hex.getTotalLength() : 400;
-        gsap.set(hex, { strokeDasharray: len, strokeDashoffset: len });
-    }
+    // Lock scroll
+    document.body.style.overflow = 'hidden';
+    document.body.style.height = '100vh';
 
     const tl = gsap.timeline({
         onComplete: () => {
-            preloader.style.display = 'none';
+            preloader.style.pointerEvents = 'none';
             document.body.style.overflow = '';
-            // Dispatch custom event for other scripts to listen
+            document.body.style.height = '';
             window.dispatchEvent(new Event('preloader-done'));
         }
     });
 
-    const counterProxy = { val: 0 };
+    // Counter animation 000 → 100
+    let count = { val: 0 };
+    tl.to(count, {
+        val: 100,
+        duration: 2.5,
+        ease: 'power2.inOut',
+        onUpdate: () => {
+            counter.textContent = String(Math.round(count.val)).padStart(3, '0');
+        }
+    })
+        // Loading line grows
+        .to(line, { width: '100%', duration: 2.5, ease: 'power2.inOut' }, 0)
+        // Brand fades in
+        .to(brand, { opacity: 1, duration: 0.8, ease: 'power2.out' }, 0.5)
+        // Counter & brand flip out
+        .to(counter, { rotateX: 90, opacity: 0, duration: 0.5, ease: 'power2.in' }, 2.6)
+        .to(brand, { opacity: 0, y: 20, duration: 0.4 }, 2.6)
+        .to(line, { opacity: 0, duration: 0.3 }, 2.6);
 
-    tl
-        // Draw hexagon
-        .to(hex, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.inOut' })
-        // Show name
-        .to(text, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.4')
-        // Show and animate counter
-        .to(counter, { opacity: 1, duration: 0.3 }, '-=0.2')
-        .to(counterProxy, {
-            val: 100, duration: 1.8, ease: 'power1.inOut',
-            onUpdate() {
-                counter.textContent = Math.round(counterProxy.val) + '%';
-            }
-        })
-        // Fade out content
-        .to([text, counter], { y: -40, opacity: 0, duration: 0.4, ease: 'power2.in' })
-        // Split overlay
-        .to(overlayTop, { yPercent: -100, duration: 1, ease: 'power4.inOut' }, '+=0.1')
-        .to(overlayBottom, { yPercent: 100, duration: 1, ease: 'power4.inOut' }, '<');
+    // Column wipe — stagger from center outward
+    const colOrder = [3, 2, 4, 1, 5, 0, 6]; // center out
+    colOrder.forEach((i, idx) => {
+        tl.to(cols[i], {
+            scaleY: 0,
+            transformOrigin: idx % 2 === 0 ? 'top' : 'bottom',
+            duration: 0.6,
+            ease: 'power3.inOut'
+        }, 3.0 + idx * 0.08);
+    });
 
-    // Lock scroll during preloader
-    document.body.style.overflow = 'hidden';
+    // Remove preloader from DOM after animation
+    tl.set(preloader, { display: 'none' }, '+=0.1');
 })();

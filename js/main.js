@@ -1,58 +1,67 @@
 /* ================================================
-   MAIN.JS — Entry point, Lenis smooth scroll
+   NYXTARA — MAIN ENTRY POINT
    ================================================ */
 (function () {
     /* ---- Lenis Smooth Scroll ---- */
-    let lenis;
+    const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        touchMultiplier: 1.5,
+        infinite: false,
+    });
 
-    function initLenis() {
-        if (typeof Lenis === 'undefined') return;
+    function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
 
-        lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smooth: true,
-            smoothTouch: false
+    // Sync Lenis with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+
+    gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
+    /* ---- Scroll Progress Bar ---- */
+    const progressBar = document.querySelector('.scroll-progress-bar');
+    if (progressBar) {
+        window.addEventListener('scroll', () => {
+            const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            progressBar.style.width = scrollPercent + '%';
         });
-
-        // Sync with GSAP ScrollTrigger
-        lenis.on('scroll', ScrollTrigger.update);
-        gsap.ticker.add((time) => { lenis.raf(time * 1000); });
-        gsap.ticker.lagSmoothing(0);
     }
 
-    /* ---- Contact Form Handler ---- */
-    function initContactForm() {
-        const form = document.getElementById('contactForm');
-        if (!form) return;
-
+    /* ---- Contact Form ---- */
+    const form = document.getElementById('contactForm');
+    if (form) {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const btn = form.querySelector('.btn');
-            const span = btn.querySelector('span');
-            const origText = span.textContent;
+            const btn = form.querySelector('button[type="submit"]');
+            const btnText = btn.querySelector('span');
+            const originalText = btnText.textContent;
 
-            // Loading state
-            span.textContent = 'Sending...';
-            btn.disabled = true;
+            // Morphing button state
+            gsap.to(btn, { width: 60, borderRadius: '50%', duration: 0.4, ease: 'power2.inOut' });
+            btnText.textContent = '✓';
 
             setTimeout(() => {
-                span.textContent = '✓ Sent!';
-                btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
-
-                setTimeout(() => {
-                    span.textContent = origText;
-                    btn.style.background = '';
-                    btn.disabled = false;
-                    form.reset();
-                }, 2000);
+                gsap.to(btn, { width: '100%', borderRadius: '60px', duration: 0.4, ease: 'power2.inOut' });
+                btnText.textContent = 'Sent!';
+                setTimeout(() => { btnText.textContent = originalText; }, 2000);
             }, 1500);
+
+            form.reset();
         });
     }
 
-    /* ---- Initialize ---- */
-    window.addEventListener('DOMContentLoaded', () => {
-        initLenis();
-        initContactForm();
-    });
+    /* ---- Prefers Reduced Motion ---- */
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) {
+        gsap.globalTimeline.timeScale(0);
+        document.querySelectorAll('[style*="animation"]').forEach(el => {
+            el.style.animation = 'none';
+        });
+    }
 })();
