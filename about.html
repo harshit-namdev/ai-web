@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | NyxTara Technologies</title>
+    <meta name="description"
+        content="Learn about NyxTara Technologies — our mission, values, and the team pioneering AI-first solutions.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting-cells.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body class="dark-theme">
+
+    <svg class="svg-filters" style="position:absolute;width:0;height:0">
+        <defs>
+            <filter id="noise-filter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"
+                    id="turbulence" />
+                <feColorMatrix type="saturate" values="0" />
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="scroll-progress-bar"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-circle"><span class="cursor-text"></span></div>
+    <div class="cursor-glow"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                    <polygon points="20,2 36.6,11 36.6,29 20,38 3.4,29 3.4,11" fill="url(#nav-lg)" fill-opacity="0.15"
+                        stroke="url(#nav-lg)" stroke-width="1.5" />
+                    <polygon points="20,10 28.7,15 28.7,25 20,30 11.3,25 11.3,15" fill="url(#nav-lg)" />
+                    <defs>
+                        <linearGradient id="nav-lg" x1="0" y1="0" x2="40" y2="40">
+                            <stop stop-color="#7C3AED" />
+                            <stop offset="1" stop-color="#06B6D4" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>NyxTara</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" data-magnetic><span class="link-text"><span
+                            class="link-inner">Home</span><span class="link-inner link-clone">Home</span></span></a>
+                <a href="about.html" class="nav-link active" data-magnetic><span class="link-text"><span
+                            class="link-inner">About</span><span class="link-inner link-clone">About</span></span></a>
+                <a href="services.html" class="nav-link" data-magnetic><span class="link-text"><span
+                            class="link-inner">Services</span><span
+                            class="link-inner link-clone">Services</span></span></a>
+                <a href="careers.html" class="nav-link" data-magnetic><span class="link-text"><span
+                            class="link-inner">Careers</span><span
+                            class="link-inner link-clone">Careers</span></span></a>
+                <a href="contact.html" class="nav-link" data-magnetic><span class="link-text"><span
+                            class="link-inner">Contact</span><span
+                            class="link-inner link-clone">Contact</span></span></a>
+            </div>
+            <a href="contact.html" class="btn btn-primary btn-nav btn-glow" data-magnetic>
+                <span>Get Started</span>
+                <div class="btn-shimmer"></div>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- PAGE HERO -->
+        <section class="page-hero section">
+            <div class="aurora-blob ab-1"></div>
+            <div class="aurora-blob ab-2"></div>
+            <div class="container">
+                <div class="page-hero-content">
+                    <span class="section-label" data-scramble><span class="label-line"></span>WHO WE ARE</span>
+                    <h1 class="page-hero-title">Building Tomorrow's<br>Technology <span
+                            class="gradient-text-animated">Today</span></h1>
+                    <p class="page-hero-sub">We are a team of engineers, designers, and strategists obsessed with
+                        pushing the boundaries of what's possible with artificial intelligence and modern software.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- MISSION -->
+        <section class="section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text-block">
+                        <span class="section-label" data-scramble><span class="label-line"></span>OUR MISSION</span>
+                        <h2 class="section-title">Empowering Businesses Through <span
+                                class="gradient-text-animated">Intelligent Innovation</span></h2>
+                        <p>At NyxTara Technologies, we believe that AI isn't just a tool — it's a paradigm shift. Our
+                            mission is to democratize access to cutting-edge artificial intelligence, making it
+                            practical, accessible, and transformative for businesses of every size.</p>
+                        <p>Founded in 2024, we've rapidly grown into a trusted partner for startups and enterprises
+                            alike, delivering solutions that don't just meet expectations — they redefine them.</p>
+                    </div>
+                    <div class="about-visual glass-card">
+                        <div class="about-stats-grid">
+                            <div class="about-stat">
+                                <span class="about-stat-num">200+</span>
+                                <span class="about-stat-label">Projects Delivered</span>
+                            </div>
+                            <div class="about-stat">
+                                <span class="about-stat-num">50+</span>
+                                <span class="about-stat-label">Team Members</span>
+                            </div>
+                            <div class="about-stat">
+                                <span class="about-stat-num">15+</span>
+                                <span class="about-stat-label">Countries Served</span>
+                            </div>
+                            <div class="about-stat">
+                                <span class="about-stat-num">99%</span>
+                                <span class="about-stat-label">Client Retention</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VALUES -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-label" data-scramble><span class="label-line"></span>OUR VALUES</span>
+                    <h2 class="section-title">What Drives <span class="gradient-text-animated">Us</span></h2>
+                </div>
+                <div class="values-grid">
+                    <div class="value-card glass-card spotlight-card">
+                        <div class="card-spotlight"></div>
+                        <div class="value-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                        <h3>Innovation First</h3>
+                        <p>We don't follow trends — we set them. Every project pushes the envelope of what's technically
+                            possible.</p>
+                    </div>
+                    <div class="value-card glass-card spotlight-card">
+                        <div class="card-spotlight"></div>
+                        <div class="value-icon"><i class="fa-solid fa-handshake"></i></div>
+                        <h3>Client Partnership</h3>
+                        <p>Your success is our success. We embed ourselves in your vision and treat every project as our
+                            own.</p>
+                    </div>
+                    <div class="value-card glass-card spotlight-card">
+                        <div class="card-spotlight"></div>
+                        <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Security by Design</h3>
+                        <p>Security isn't an afterthought — it's woven into every line of code, every architecture
+                            decision.</p>
+                    </div>
+                    <div class="value-card glass-card spotlight-card">
+                        <div class="card-spotlight"></div>
+                        <div class="value-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <h3>Relentless Quality</h3>
+                        <p>We ship fast but never compromise on quality. Every deliverable meets our exacting standards.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEAM -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-label" data-scramble><span class="label-line"></span>THE TEAM</span>
+                    <h2 class="section-title">Meet The <span class="gradient-text-animated">Minds</span></h2>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card glass-card">
+                        <div class="team-avatar"><img src="https://picsum.photos/seed/ceo/300/300" alt="CEO"
+                                loading="lazy"></div>
+                        <h3>Arjun Mehta</h3>
+                        <span class="team-role">CEO & Founder</span>
+                        <p>Visionary leader with 12+ years in AI and enterprise tech.</p>
+                    </div>
+                    <div class="team-card glass-card">
+                        <div class="team-avatar"><img src="https://picsum.photos/seed/cto/300/300" alt="CTO"
+                                loading="lazy"></div>
+                        <h3>Priya Sharma</h3>
+                        <span class="team-role">CTO</span>
+                        <p>Former Google engineer, architect of our AI platform.</p>
+                    </div>
+                    <div class="team-card glass-card">
+                        <div class="team-avatar"><img src="https://picsum.photos/seed/designlead/300/300"
+                                alt="Design Lead" loading="lazy"></div>
+                        <h3>Rahul Singh</h3>
+                        <span class="team-role">VP Engineering</span>
+                        <p>Full-stack expert leading our 30+ engineering team.</p>
+                    </div>
+                    <div class="team-card glass-card">
+                        <div class="team-avatar"><img src="https://picsum.photos/seed/headai/300/300" alt="Head of AI"
+                                loading="lazy"></div>
+                        <h3>Neha Gupta</h3>
+                        <span class="team-role">Head of AI Research</span>
+                        <p>PhD in machine learning, 20+ published papers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section cta-section">
+            <div class="container center">
+                <h2 class="section-title">Ready to Build the <span class="gradient-text-animated">Future</span>?</h2>
+                <p class="cta-sub">Partner with a team that shares your ambition.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary btn-xl btn-glow" data-magnetic>
+                        <span>Start Your Project</span>
+                        <div class="btn-shimmer"></div>
+                    </a>
+                    <a href="careers.html" class="btn btn-outline btn-xl" data-magnetic>Join Our Team</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-giant-text">
+                <span class="giant-char">N</span><span class="giant-char">Y</span><span class="giant-char">X</span><span
+                    class="giant-char">T</span><span class="giant-char">A</span><span class="giant-char">R</span><span
+                    class="giant-char">A</span>
+            </div>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="footer-logo-text">NYXTARA</h2>
+                    <p>Intelligent Solutions. Infinite Possibilities.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <a href="about.html">About</a><a href="careers.html">Careers</a><a href="#">Blog</a><a
+                            href="#">Press</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Services</h4>
+                        <a href="services.html">AI & ML</a><a href="services.html">Cloud</a><a
+                            href="services.html">Security</a><a href="services.html">Development</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Resources</h4>
+                        <a href="#">Documentation</a><a href="#">Case Studies</a><a href="#">API Reference</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4>
+                        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NyxTara Technologies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | NyxTara Technologies</title>
+    <meta name="description"
+        content="Explore NyxTara's services: AI & Machine Learning, Cybersecurity, Cloud Computing, Web & App Development, and more.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting.css">
+    <link rel="stylesheet" href="https://unpkg.com/splitting/dist/splitting-cells.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body class="dark-theme">
+    <svg class="svg-filters" style="position:absolute;width:0;height:0">
+        <defs>
+            <filter id="noise-filter">
+                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"
+                    id="turbulence" />
+                <feColorMatrix type="saturate" values="0" />
+            </filter>
+        </defs>
+    </svg>
+    <div class="scroll-progress-bar"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-circle"><span class="cursor-text"></span></div>
+    <div class="cursor-glow"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                    <polygon points="20,2 36.6,11 36.6,29 20,38 3.4,29 3.4,11" fill="url(#nav-lg)" fill-opacity="0.15"
+                        stroke="url(#nav-lg)" stroke-width="1.5" />
+                    <polygon points="20,10 28.7,15 28.7,25 20,30 11.3,25 11.3,15" fill="url(#nav-lg)" />
+                    <defs>
+                        <linearGradient id="nav-lg" x1="0" y1="0" x2="40" y2="40">
+                            <stop stop-color="#7C3AED" />
+                            <stop offset="1" stop-color="#06B6D4" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>NyxTara</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link" data-magnetic><span class="link-text"><span
+                            class="link-inner">Home</span><span class="link-inner link-clone">Home</span></span></a>
+                <a href="about.html" class="nav-link" data-magnetic><span class="link-text"><span
+                            class="link-inner">About</span><span class="link-inner link-clone">About</span></span></a>
+                <a href="services.html" class="nav-link active" data-magnetic><span class="link-text"><span
+                            class="link-inner">Services</span><span
+                            class="link-inner link-clone">Services</span></span></a>
+                <a href="careers.html" class="nav-link" data-magnetic><span class="link-text"><span
+                            class="link-inner">Careers</span><span
+                            class="link-inner link-clone">Careers</span></span></a>
+                <a href="contact.html" class="nav-link" data-magnetic><span class="link-text"><span
+                            class="link-inner">Contact</span><span
+                            class="link-inner link-clone">Contact</span></span></a>
+            </div>
+            <a href="contact.html" class="btn btn-primary btn-nav btn-glow" data-magnetic><span>Get Started</span>
+                <div class="btn-shimmer"></div>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- PAGE HERO -->
+        <section class="page-hero section">
+            <div class="aurora-blob ab-1"></div>
+            <div class="aurora-blob ab-2"></div>
+            <div class="container">
+                <div class="page-hero-content">
+                    <span class="section-label" data-scramble><span class="label-line"></span>WHAT WE DO</span>
+                    <h1 class="page-hero-title">Services That Drive<br><span
+                            class="gradient-text-animated">Innovation</span></h1>
+                    <p class="page-hero-sub">End-to-end technology solutions powered by artificial intelligence, modern
+                        architecture, and relentless engineering quality.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CORE SERVICES -->
+        <section class="section">
+            <div class="container">
+                <div class="services-detail-grid">
+                    <!-- AI & ML -->
+                    <div class="service-detail-card glass-card spotlight-card">
+                        <div class="card-spotlight"></div>
+                        <div class="service-detail-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div class="service-detail-content">
+                            <h2>AI & Machine Learning</h2>
+                            <p>Custom neural networks, NLP engines, computer vision, and predictive analytics tailored
+                                to your business data. We build AI that learns, adapts, and delivers measurable ROI.</p>
+                            <ul class="service-features">
+                                <li><i class="fa-solid fa-check"></i> Custom Model Training & Fine-tuning</li>
+                                <li><i class="fa-solid fa-check"></i> Natural Language Processing (NLP)</li>
+                                <li><i class="fa-solid fa-check"></i> Computer Vision & Image Recognition</li>
+                                <li><i class="fa-solid fa-check"></i> Predictive Analytics & Forecasting</li>
+                                <li><i class="fa-solid fa-check"></i> LLM Integration & RAG Pipelines</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-img">
+                            <img src="https://picsum.photos/seed/aiml/500/350" alt="AI & Machine Learning"
+                                loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- Cybersecurity -->
+                    <div class="service-detail-card glass-card spotlight-card reverse">
+                        <div class="card-spotlight"></div>
+                        <div class="service-detail-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="service-detail-content">
+                            <h2>Cybersecurity</h2>
+                            <p>Zero-trust architecture and real-time threat detection powered by AI. We protect your
+                                digital assets with enterprise-grade security that stays ahead of evolving threats.</p>
+                            <ul class="service-features">
+                                <li><i class="fa-solid fa-check"></i> Zero-Trust Architecture Implementation</li>
+                                <li><i class="fa-solid fa-check"></i> AI-Powered Threat Detection</li>
+                                <li><i class="fa-solid fa-check"></i> Penetration Testing & Vulnerability Assessment
+                                </li>
+                                <li><i class="fa-solid fa-check"></i> Security Operations Center (SOC)</li>
+                                <li><i class="fa-solid fa-check"></i> Compliance & Regulatory Consulting</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-img">
+                            <img src="https://picsum.photos/seed/cybersecurity/500/350" alt="Cybersecurity"
+                                loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- Cloud Computing -->
+                    <div class="service-detail-card glass-card spotlight-card">
+                        <div class="card-spotlight"></div>
+                        <div class="service-detail-icon"><i class="fa-solid fa-cloud"></i></div>
+                        <div class="service-detail-content">
+                            <h2>Cloud Computing</h2>
+                            <p>Scalable, resilient infrastructure on AWS, Azure, and GCP. We design cloud-native
+                                architectures that maximize performance while minimizing cost.</p>
+                            <ul class="service-features">
+                                <li><i class="fa-solid fa-check"></i> Multi-Cloud Strategy & Migration</li>
+                                <li><i class="fa-solid fa-check"></i> Kubernetes & Container Orchestration</li>
+                                <li><i class="fa-solid fa-check"></i> Serverless Architecture</li>
+                                <li><i class="fa-solid fa-check"></i> Infrastructure as Code (Terraform)</li>
+                                <li><i class="fa-solid fa-check"></i> Cloud Cost Optimization</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-img">
+                            <img src="https://picsum.photos/seed/cloudcomp/500/350" alt="Cloud Computing"
+                                loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- Web Development -->
+                    <div class="service-detail-card glass-card spotlight-card reverse">
+                        <div class="card-spotlight"></div>
+                        <div class="service-detail-icon"><i class="fa-solid fa-code"></i></div>
+                        <div class="service-detail-content">
+                            <h2>Web Development</h2>
+                            <p>High-performance, reactive web applications with modern stacks. From landing pages to
+                                enterprise SaaS platforms, we build experiences that convert.</p>
+                            <ul class="service-features">
+                                <li><i class="fa-solid fa-check"></i> React, Next.js & Vue.js Development</li>
+                                <li><i class="fa-solid fa-check"></i> Node.js & Python Backends</li>
+                                <li><i class="fa-solid fa-check"></i> Progressive Web Apps (PWA)</li>
+                                <li><i class="fa-solid fa-check"></i> E-commerce & SaaS Platforms</li>
+                                <li><i class="fa-solid fa-check"></i> API Design & Microservices</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-img">
+                            <img src="https://picsum.photos/seed/webdev/500/350" alt="Web Development" loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- App Development -->
+                    <div class="service-detail-card glass-card spotlight-card">
+                        <div class="card-spotlight"></div>
+                        <div class="service-detail-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                        <div class="service-detail-content">
+                            <h2>App Development</h2>
+                            <p>Native and cross-platform mobile experiences that delight users. We build apps that are
+                                fast, beautiful, and built to scale.</p>
+                            <ul class="service-features">
+                                <li><i class="fa-solid fa-check"></i> iOS & Android Native Development</li>
+                                <li><i class="fa-solid fa-check"></i> React Native & Flutter Cross-Platform</li>
+                                <li><i class="fa-solid fa-check"></i> UI/UX Design & Prototyping</li>
+                                <li><i class="fa-solid fa-check"></i> App Store Optimization</li>
+                                <li><i class="fa-solid fa-check"></i> Backend & API Integration</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-img">
+                            <img src="https://picsum.photos/seed/mobileapp/500/350" alt="App Development"
+                                loading="lazy">
+                        </div>
+                    </div>
+
+                    <!-- AI Agents -->
+                    <div class="service-detail-card glass-card spotlight-card reverse">
+                        <div class="card-spotlight"></div>
+                        <div class="service-detail-icon"><i class="fa-solid fa-robot"></i></div>
+                        <div class="service-detail-content">
+                            <h2>AI Agents & Automation</h2>
+                            <p>Autonomous LLM-powered bots for workflow automation. We build intelligent agents that
+                                handle complex tasks, freeing your team for high-value work.</p>
+                            <ul class="service-features">
+                                <li><i class="fa-solid fa-check"></i> Custom AI Agent Development</li>
+                                <li><i class="fa-solid fa-check"></i> Workflow Automation Bots</li>
+                                <li><i class="fa-solid fa-check"></i> Chatbot & Virtual Assistant Design</li>
+                                <li><i class="fa-solid fa-check"></i> Process Mining & Optimization</li>
+                                <li><i class="fa-solid fa-check"></i> Multi-Agent Orchestration</li>
+                            </ul>
+                        </div>
+                        <div class="service-detail-img">
+                            <img src="https://picsum.photos/seed/aiagents/500/350" alt="AI Agents" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADDITIONAL SERVICES -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header center">
+                    <span class="section-label" data-scramble><span class="label-line"></span>MORE CAPABILITIES</span>
+                    <h2 class="section-title">Specialized <span class="gradient-text-animated">Expertise</span></h2>
+                </div>
+                <div class="mini-services-grid">
+                    <div class="mini-service glass-card">
+                        <div class="mini-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h4>Data Analytics</h4>
+                        <p>Transform raw data into actionable business intelligence.</p>
+                    </div>
+                    <div class="mini-service glass-card">
+                        <div class="mini-icon"><i class="fa-solid fa-gear"></i></div>
+                        <h4>DevOps & CI/CD</h4>
+                        <p>Automated pipelines for rapid, reliable deployments.</p>
+                    </div>
+                    <div class="mini-service glass-card">
+                        <div class="mini-icon"><i class="fa-solid fa-compass"></i></div>
+                        <h4>IT Consulting</h4>
+                        <p>Strategic technology guidance for digital transformation.</p>
+                    </div>
+                    <div class="mini-service glass-card">
+                        <div class="mini-icon"><i class="fa-solid fa-database"></i></div>
+                        <h4>Data Engineering</h4>
+                        <p>Build scalable data pipelines and warehouses.</p>
+                    </div>
+                    <div class="mini-service glass-card">
+                        <div class="mini-icon"><i class="fa-solid fa-palette"></i></div>
+                        <h4>UI/UX Design</h4>
+                        <p>Human-centered design that drives engagement.</p>
+                    </div>
+                    <div class="mini-service glass-card">
+                        <div class="mini-icon"><i class="fa-solid fa-network-wired"></i></div>
+                        <h4>IoT Solutions</h4>
+                        <p>Connected device ecosystems with edge computing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section cta-section">
+            <div class="container center">
+                <h2 class="section-title">Let's Build Something <span
+                        class="gradient-text-animated">Extraordinary</span></h2>
+                <p class="cta-sub">Tell us about your project and we'll craft the perfect solution.</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-primary btn-xl btn-glow" data-magnetic><span>Get a Free
+                            Consultation</span>
+                        <div class="btn-shimmer"></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-giant-text">
+                <span class="giant-char">N</span><span class="giant-char">Y</span><span class="giant-char">X</span><span
+                    class="giant-char">T</span><span class="giant-char">A</span><span class="giant-char">R</span><span
+                    class="giant-char">A</span>
+            </div>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2 class="footer-logo-text">NYXTARA</h2>
+                    <p>Intelligent Solutions. Infinite Possibilities.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Company</h4><a href="about.html">About</a><a href="careers.html">Careers</a><a
+                            href="#">Blog</a><a href="#">Press</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Services</h4><a href="services.html">AI & ML</a><a href="services.html">Cloud</a><a
+                            href="services.html">Security</a><a href="services.html">Development</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Resources</h4><a href="#">Documentation</a><a href="#">Case Studies</a><a href="#">API
+                            Reference</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Legal</h4><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NyxTara Technologies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="https://unpkg.com/splitting/dist/splitting.min.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
