@@ -60,28 +60,6 @@ NyxTara Technologies is a futuristic, high-performance website showcasing cuttin
 └── README.md           # Project documentation
 ```
 
-## ⚡ Installation & Setup
-
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/yourusername/nyxtara-web.git
-    cd nyxtara-web
-    ```
-
-2.  **Run locally**:
-    -   Since this is a static site, you can simply open `index.html` in your browser.
-    -   **Recommended**: Use a live server (like VS Code Live Server extension) to avoid CORS issues with ES6 modules or canvas loading.
-
-    If you have Python installed:
-    ```bash
-    python3 -m http.server 8000
-    # Open http://localhost:8000 in your browser
-    ```
-    
-    Or with Node.js `http-server`:
-    ```bash
-    npx http-server .
-    ```
 
 ## 🤝 Contributing
 
