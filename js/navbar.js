@@ -1,5 +1,5 @@
 /* ================================================
-   NYXTARA — NAVBAR SYSTEM
+   NYXTARA — NAVBAR SYSTEM (Multi-Page Ready)
    ================================================ */
 (function () {
     const navbar = document.getElementById('navbar');
@@ -14,14 +14,12 @@
     window.addEventListener('scroll', () => {
         const currentScroll = window.scrollY;
 
-        // Glass capsule morph
         if (currentScroll > SCROLL_THRESHOLD) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
 
-        // Hide on scroll down, show on scroll up
         if (currentScroll > lastScroll && currentScroll > 300) {
             navbar.classList.add('hidden');
         } else {
@@ -30,36 +28,69 @@
         lastScroll = currentScroll;
     });
 
-    /* ---- Active link highlight ---- */
-    const sections = document.querySelectorAll('section[id]');
+    /* ---- Active link indicator (sliding pill) ---- */
+    const navLinksContainer = document.querySelector('.nav-links');
     const navLinks = document.querySelectorAll('.nav-link');
+    const indicator = document.createElement('div');
+    indicator.classList.add('nav-indicator');
+    if (navLinksContainer) navLinksContainer.appendChild(indicator);
 
-    function updateActiveLink() {
-        const scrollY = window.scrollY + 200;
-        sections.forEach(section => {
-            const top = section.offsetTop;
-            const height = section.offsetHeight;
-            const id = section.getAttribute('id');
-            if (scrollY >= top && scrollY < top + height) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === '#' + id) {
-                        link.classList.add('active');
-                    }
-                });
+    function moveIndicator(link) {
+        if (!link || !navLinksContainer) return;
+        const rect = link.getBoundingClientRect();
+        const parentRect = navLinksContainer.getBoundingClientRect();
+        indicator.style.width = rect.width + 'px';
+        indicator.style.left = (rect.left - parentRect.left) + 'px';
+        indicator.style.opacity = '1';
+    }
+
+    // Position indicator on current active link
+    const activeLink = document.querySelector('.nav-link.active');
+    if (activeLink) {
+        // Wait for fonts to load
+        requestAnimationFrame(() => {
+            setTimeout(() => moveIndicator(activeLink), 100);
+        });
+    }
+
+    // Hover effect — move indicator to hovered link
+    navLinks.forEach(link => {
+        link.addEventListener('mouseenter', () => moveIndicator(link));
+    });
+
+    // Reset to active link on mouseleave
+    if (navLinksContainer) {
+        navLinksContainer.addEventListener('mouseleave', () => {
+            const current = document.querySelector('.nav-link.active');
+            if (current) {
+                moveIndicator(current);
+            } else {
+                indicator.style.opacity = '0';
             }
         });
     }
-    window.addEventListener('scroll', updateActiveLink);
 
-    /* ---- Smooth scroll on nav click ---- */
+    /* ---- Navigation click handler (multi-page aware) ---- */
     document.querySelectorAll('.nav-link, .mobile-link').forEach(link => {
         link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+
+            // If it's a page link (not a hash), let the browser handle it normally
+            if (!href || !href.startsWith('#')) {
+                // Close mobile menu if open
+                if (mobileMenu && mobileMenu.classList.contains('active')) {
+                    mobileMenu.classList.remove('active');
+                    hamburger.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+                return; // Allow default browser navigation
+            }
+
+            // Hash link — smooth scroll within the same page
             e.preventDefault();
-            const target = document.querySelector(link.getAttribute('href'));
+            const target = document.querySelector(href);
             if (!target) return;
 
-            // Close mobile menu if open
             if (mobileMenu && mobileMenu.classList.contains('active')) {
                 mobileMenu.classList.remove('active');
                 hamburger.classList.remove('active');
@@ -82,7 +113,6 @@
             document.body.style.overflow = isOpen ? 'hidden' : '';
 
             if (isOpen) {
-                // Animate mobile links in
                 gsap.fromTo('.mobile-link',
                     { y: 40, opacity: 0 },
                     { y: 0, opacity: 1, stagger: 0.08, duration: 0.5, ease: 'power3.out', delay: 0.2 }
@@ -92,10 +122,22 @@
     }
 
     /* ---- Navbar entry animation ---- */
-    window.addEventListener('preloader-done', () => {
+    const animateIn = () => {
         gsap.fromTo(navbar,
             { y: -100, opacity: 0 },
             { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.3 }
         );
+    };
+
+    // Support both preloader and direct load
+    window.addEventListener('preloader-done', animateIn);
+    if (!document.getElementById('preloader')) {
+        animateIn();
+    }
+
+    /* ---- Window resize — reposition indicator ---- */
+    window.addEventListener('resize', () => {
+        const current = document.querySelector('.nav-link.active');
+        if (current) moveIndicator(current);
     });
 })();
