@@ -11,16 +11,33 @@
     const SCROLL_THRESHOLD = 80;
 
     /* ---- Scroll-based capsule morph + hide/show ---- */
+    /* ---- Scroll-based capsule morph + hide/show ---- */
     window.addEventListener('scroll', () => {
         const currentScroll = window.scrollY;
 
-        if (currentScroll > SCROLL_THRESHOLD) {
+        // Stage 1: Glass Capsule
+        if (currentScroll > 80) {
             navbar.classList.add('scrolled');
         } else {
             navbar.classList.remove('scrolled');
         }
 
-        if (currentScroll > lastScroll && currentScroll > 300) {
+        // Stage 2: Compact + Color Shift
+        if (currentScroll > 300) {
+            navbar.classList.add('scroll-deep');
+        } else {
+            navbar.classList.remove('scroll-deep');
+        }
+
+        // Stage 3: Ultra-compact Mini Pill
+        if (currentScroll > 600) {
+            navbar.classList.add('scroll-ultra');
+        } else {
+            navbar.classList.remove('scroll-ultra');
+        }
+
+        // Hide on scroll down (only after Stage 3 starts)
+        if (currentScroll > lastScroll && currentScroll > 700) {
             navbar.classList.add('hidden');
         } else {
             navbar.classList.remove('hidden');
@@ -125,7 +142,17 @@
     const animateIn = () => {
         gsap.fromTo(navbar,
             { y: -100, opacity: 0 },
-            { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.3 }
+            {
+                y: 0,
+                opacity: 1,
+                duration: 1,
+                ease: 'power3.out',
+                delay: 0.3,
+                onComplete: () => {
+                    // Clear inline styles so CSS classes can take over
+                    gsap.set(navbar, { clearProps: "all" });
+                }
+            }
         );
     };
 
