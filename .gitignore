@@ -1,1 +1,14 @@
+# General
+.DS_Store
+.VSCode/
+.idea/
+*.log
+*.tmp
+
+# Node (if used in future)
 node_modules/
+npm-debug.log
+yarn-error.log
+
+# System
+Thumbs.db
